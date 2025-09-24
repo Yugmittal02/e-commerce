@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Store Prototype</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-gray-50 text-gray-800;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- Notification Modal -->
+    <div id="notification-modal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4 z-[9999]">
+        <div class="bg-white rounded-lg shadow-xl p-6 max-w-sm w-full">
+            <h3 id="notification-title" class="text-xl font-semibold mb-2"></h3>
+            <p id="notification-message" class="text-gray-600 mb-4"></p>
+            <div class="flex justify-end">
+                <button id="notification-close-btn" class="bg-blue-500 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-900">College Store</a>
+            <nav class="flex items-center space-x-6">
+                <a href="#" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Home</a>
+                <a href="#products-section" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">Products</a>
+                <button id="cart-link" class="relative text-gray-600 hover:text-gray-900 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.182 1.706.703 1.706H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full px-2 py-0.5">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Hero Section -->
+        <section class="bg-blue-600 text-white rounded-3xl shadow-lg p-8 md:p-16 text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 leading-tight">Your College Essentials.</h1>
+            <p class="text-lg md:text-xl font-light mb-6">Find everything you need, from textbooks to tech accessories, all in one place.</p>
+            <a href="#products-section" class="inline-block bg-white text-blue-600 font-bold py-3 px-8 rounded-full shadow-md hover:bg-gray-100 transition-all">Shop Now</a>
+        </section>
+
+        <!-- Product Grid -->
+        <section id="products-section" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Product cards will be injected here by JavaScript -->
+        </section>
+        
+        <!-- Cart Modal -->
+        <div id="cart-modal" class="hidden fixed inset-0 bg-gray-800 bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-lg shadow-xl p-8 max-w-xl w-full relative">
+                <button class="close-button absolute top-4 right-4 text-gray-400 hover:text-gray-900 transition-colors">&times;</button>
+                <h3 class="text-2xl font-bold mb-6">Your Cart</h3>
+                <div id="cart-items" class="space-y-4 max-h-96 overflow-y-auto pr-2">
+                    <!-- Cart items will be injected here -->
+                </div>
+                <div class="border-t pt-4 mt-6">
+                    <div class="flex justify-between items-center text-lg font-semibold mb-2">
+                        <span>Total:</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    <button class="checkout-btn w-full bg-green-500 text-white font-bold py-3 rounded-lg hover:bg-green-600 transition-colors cursor-not-allowed opacity-75">Proceed to Checkout (Simulated)</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 College Store. All rights reserved. (Prototype)</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Simulated product data
+            const products = [
+                {
+                    id: 1,
+                    name: "Laptop Charger",
+                    price: 1200,
+                    image: "https://placehold.co/400x300/F2F4F8/3B82F6?text=Laptop+Charger",
+                    gst: 18,
+                    delivery: 50
+                },
+                {
+                    id: 2,
+                    name: "College T-shirt",
+                    price: 550,
+                    image: "https://placehold.co/400x300/F2F4F8/EF4444?text=College+T-shirt",
+                    gst: 12,
+                    delivery: 40
+                },
+                {
+                    id: 3,
+                    name: "Set of Textbooks",
+                    price: 3500,
+                    image: "https://placehold.co/400x300/F2F4F8/10B981?text=Textbooks",
+                    gst: 5,
+                    delivery: 80
+                },
+                {
+                    id: 4,
+                    name: "Mechanical Keyboard",
+                    price: 2800,
+                    image: "https://placehold.co/400x300/F2F4F8/6366F1?text=Keyboard",
+                    gst: 18,
+                    delivery: 60
+                },
+                {
+                    id: 5,
+                    name: "Wireless Mouse",
+                    price: 850,
+                    image: "https://placehold.co/400x300/F2F4F8/F97316?text=Mouse",
+                    gst: 18,
+                    delivery: 45
+                },
+                {
+                    id: 6,
+                    name: "Study Lamp",
+                    price: 900,
+                    image: "https://placehold.co/400x300/F2F4F8/8B5CF6?text=Study+Lamp",
+                    gst: 12,
+                    delivery: 70
+                }
+            ];
+
+            // Get DOM elements
+            const productSection = document.getElementById('products-section');
+            const cartCount = document.getElementById('cart-count');
+            const cartModal = document.getElementById('cart-modal');
+            const cartLink = document.getElementById('cart-link');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            const notificationModal = document.getElementById('notification-modal');
+            const notificationTitle = document.getElementById('notification-title');
+            const notificationMessage = document.getElementById('notification-message');
+            const notificationCloseBtn = document.getElementById('notification-close-btn');
+
+            // Shopping cart array to store selected items
+            let cart = [];
+
+            // Function to show a custom notification modal
+            const showNotification = (title, message) => {
+                notificationTitle.textContent = title;
+                notificationMessage.textContent = message;
+                notificationModal.classList.remove('hidden');
+            };
+
+            // Function to calculate final price
+            const calculateFinalPrice = (price, gst, delivery) => {
+                const gstAmount = price * (gst / 100);
+                return price + gstAmount + delivery;
+            };
+
+            // Function to render product cards
+            const renderProducts = () => {
+                if (!productSection) return;
+                productSection.innerHTML = products.map(product => {
+                    const finalPrice = calculateFinalPrice(product.price, product.gst, product.delivery);
+                    const formattedPrice = finalPrice.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+                    const formattedBasePrice = product.price.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+                    const formattedGST = (product.price * (product.gst / 100)).toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+                    const formattedDelivery = product.delivery.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+
+                    return `
+                        <div class="bg-white rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300 p-6 flex flex-col items-center text-center">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover rounded-md mb-4">
+                            <h3 class="text-xl font-semibold mb-2">${product.name}</h3>
+                            <p class="text-3xl font-bold text-blue-600 mb-2">${formattedPrice}</p>
+                            <p class="text-sm text-gray-500 mb-4">
+                                Base: ${formattedBasePrice} | GST (${product.gst}%): ${formattedGST} | Delivery: ${formattedDelivery}
+                            </p>
+                            <button class="add-to-cart-btn mt-auto w-full bg-blue-500 text-white font-medium py-3 rounded-lg hover:bg-blue-600 transition-colors" data-id="${product.id}">Add to Cart</button>
+                        </div>
+                    `;
+                }).join('');
+            };
+
+            // Function to add a product to the cart
+            const addToCart = (productId) => {
+                const productToAdd = products.find(p => p.id === parseInt(productId));
+                if (productToAdd) {
+                    cart.push(productToAdd);
+                    updateCartUI();
+                    showNotification('Success!', `${productToAdd.name} has been added to your cart.`);
+                }
+            };
+
+            // Function to update the cart UI (count and modal content)
+            const updateCartUI = () => {
+                cartCount.textContent = cart.length;
+                renderCartItems();
+            };
+
+            // Function to render items inside the cart modal
+            const renderCartItems = () => {
+                if (!cartItemsContainer) return;
+
+                cartItemsContainer.innerHTML = '';
+                let total = 0;
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-center text-gray-500 py-8">Your cart is empty.</p>';
+                } else {
+                    cart.forEach(item => {
+                        const finalPrice = calculateFinalPrice(item.price, item.gst, item.delivery);
+                        total += finalPrice;
+                        const formattedPrice = finalPrice.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+
+                        const cartItemDiv = document.createElement('div');
+                        cartItemDiv.className = 'flex items-center justify-between p-4 bg-gray-50 rounded-lg shadow-sm';
+                        cartItemDiv.innerHTML = `
+                            <div class="flex items-center space-x-4">
+                                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded-md">
+                                <div>
+                                    <h4 class="font-semibold text-lg">${item.name}</h4>
+                                    <p class="text-sm text-gray-500">Qty: 1</p>
+                                </div>
+                            </div>
+                            <span class="font-bold text-lg">${formattedPrice}</span>
+                        `;
+                        cartItemsContainer.appendChild(cartItemDiv);
+                    });
+                }
+                
+                const formattedTotal = total.toLocaleString('en-IN', { style: 'currency', currency: 'INR' });
+                cartTotal.textContent = formattedTotal;
+            };
+
+            // Event Listeners
+            if (productSection) {
+                productSection.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('add-to-cart-btn')) {
+                        const productId = e.target.dataset.id;
+                        addToCart(productId);
+                    }
+                });
+            }
+
+            cartLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                cartModal.classList.remove('hidden');
+            });
+
+            document.querySelectorAll('.close-button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btn.closest('.modal').classList.add('hidden');
+                });
+            });
+
+            window.addEventListener('click', (event) => {
+                if (event.target === cartModal) {
+                    cartModal.classList.add('hidden');
+                }
+            });
+
+            if (notificationCloseBtn) {
+                 notificationCloseBtn.addEventListener('click', () => {
+                    notificationModal.classList.add('hidden');
+                });
+            }
+
+            // Initial render
+            renderProducts();
+
+        });
+    </script>
+</body>
+</html>
